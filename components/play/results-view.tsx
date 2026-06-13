@@ -37,6 +37,7 @@ export function ResultsView() {
   }
   const accuracy = Math.round((correct / total) * 100)
   const earnedBadges = badges.filter((b) => earnedIds.includes(b.id))
+  const isEnglishSchoolActivity = subjectId === "english"
 
   const [displayXp, setDisplayXp] = useState(0)
   const raf = useRef<number>(0)
@@ -73,7 +74,7 @@ export function ResultsView() {
           {passed ? t("results.win") : t("results.tryAgain")}
         </h1>
         <p className="mt-1 font-semibold text-muted-foreground">
-          {subject.name[locale]} · {t(`diff.${difficultyId}`)}
+          {subject.name[locale]} · {isEnglishSchoolActivity ? "School activity" : t(`diff.${difficultyId}`)}
         </p>
 
         {/* XP counter */}

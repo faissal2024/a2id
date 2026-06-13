@@ -549,6 +549,10 @@ function fallbackQuestions(subject: SubjectId, difficulty: Difficulty): Question
 
 export function getQuestions(subject: SubjectId, difficulty: Difficulty, count: number): Question[] {
   const specific = bank[subject]?.[difficulty]
+  if (subject === "english" && specific?.length) {
+    return specific
+  }
+
   const custom = loadCustomQuestions().filter((q) => q.subject === subject && q.difficulty === difficulty)
   const subjectQuestions = Object.values(bank[subject] ?? {}).flat()
   const basePool = specific && specific.length ? specific : subjectQuestions.length ? subjectQuestions : fallbackQuestions(subject, difficulty)

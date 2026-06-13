@@ -35,6 +35,7 @@ export function QuizGame() {
 
   const subject = getSubject(subjectId)
   const diff = getDifficulty(difficultyId)
+  const isEnglishSchoolActivity = subjectId === "english"
 
   if (!subject || !diff) {
     return null
@@ -163,7 +164,9 @@ export function QuizGame() {
           </div>
           <div className="leading-tight">
             <p className="font-heading text-sm font-bold">{subject.name[locale]}</p>
-            <p className="text-xs font-semibold text-muted-foreground">{t(`diff.${difficultyId}`)}</p>
+            <p className="text-xs font-semibold text-muted-foreground">
+              {isEnglishSchoolActivity ? "School activity" : t(`diff.${difficultyId}`)}
+            </p>
           </div>
         </div>
         <div className="flex items-center gap-2">

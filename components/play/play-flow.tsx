@@ -1,8 +1,8 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import Link from "next/link"
-import { useSearchParams } from "next/navigation"
+import { useRouter, useSearchParams } from "next/navigation"
 import { ArrowLeft, ArrowRight, Check, Sparkles, Clock, ListChecks } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { useI18n } from "@/lib/i18n/context"
@@ -27,6 +27,7 @@ const diffStyles: Record<Difficulty, string> = {
 
 export function PlayFlow() {
   const { t, locale } = useI18n()
+  const router = useRouter()
   const params = useSearchParams()
   const subjectParam = params.get("subject")
   const initialSubject = isSubjectId(subjectParam) ? subjectParam : null
@@ -37,6 +38,12 @@ export function PlayFlow() {
   const [difficulty, setDifficulty] = useState<Difficulty | null>(null)
 
   const stepLabels = [t("play.title"), t("play.grade.title"), t("play.difficulty.title")]
+
+  useEffect(() => {
+    if (initialSubject === "english") {
+      router.replace("/quiz?subject=english&grade=g1&difficulty=easy")
+    }
+  }, [initialSubject, router])
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-10 md:py-14">
@@ -72,6 +79,10 @@ export function PlayFlow() {
               <button
                 key={s.id}
                 onClick={() => {
+                  if (s.id === "english") {
+                    router.push("/quiz?subject=english&grade=g1&difficulty=easy")
+                    return
+                  }
                   setSubject(s.id)
                   setStep(1)
                 }}
